@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ランダムポケモン図鑑</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="bg-blur" id="bgBlur"></div>
+
+  <header class="header">
+    <div class="logo">
+      <span class="logo-ball">●</span>
+      <span class="logo-text">Pokédex Random</span>
+    </div>
+    <div class="counter" id="counter">#000</div>
+  </header>
+
+  <main class="main">
+    <!-- カード -->
+    <div class="card" id="card">
+      <!-- ローディング -->
+      <div class="loading" id="loading">
+        <div class="spinner"></div>
+        <p>Loading...</p>
+      </div>
+
+      <!-- ポケモン情報 -->
+      <div class="pokemon" id="pokemon" style="display:none">
+        <!-- 左：画像 -->
+        <div class="poke-left">
+          <div class="poke-img-wrap">
+            <img class="poke-img" id="pokeImg" src="" alt="">
+          </div>
+          <div class="types" id="types"></div>
+          <div class="meta-row">
+            <div class="meta-item">
+              <span class="meta-label">高さ</span>
+              <span class="meta-val" id="height">—</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">重さ</span>
+              <span class="meta-val" id="weight">—</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">経験値</span>
+              <span class="meta-val" id="exp">—</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 右：詳細 -->
+        <div class="poke-right">
+          <p class="poke-id" id="pokeId">#000</p>
+          <h1 class="poke-name" id="pokeName">—</h1>
+
+          <div class="abilities-wrap">
+            <p class="section-title">特性</p>
+            <div class="abilities" id="abilities"></div>
+          </div>
+
+          <div class="stats-wrap">
+            <p class="section-title">基本ステータス</p>
+            <div class="stats" id="stats"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ボタン -->
+    <div class="btn-row">
+      <button class="btn btn-random" id="btnRandom" onclick="loadRandom()">
+        <span class="btn-icon">⟳</span> ランダム
+      </button>
+      <button class="btn btn-prev" id="btnPrev" onclick="loadPrev()">◀</button>
+      <button class="btn btn-next" id="btnNext" onclick="loadNext()">▶</button>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,349 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --type-color: #6c8fff;
+  --bg: #0d0f1a;
+  --card-bg: rgba(255,255,255,0.05);
+  --text: #f0f4ff;
+  --text-sub: rgba(255,255,255,0.45);
+  --border: rgba(255,255,255,0.1);
+  --radius: 24px;
+}
+
+body {
+  font-family: 'Inter', 'Noto Sans JP', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ---- 背景ぼかし ---- */
+.bg-blur {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background: radial-gradient(ellipse 60% 50% at 30% 20%, rgba(108,143,255,0.12) 0%, transparent 70%),
+              radial-gradient(ellipse 50% 40% at 75% 75%, rgba(167,139,250,0.1) 0%, transparent 70%);
+  pointer-events: none;
+  transition: background 0.6s ease;
+}
+
+/* ---- ヘッダー ---- */
+.header {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 860px;
+  padding: 20px 24px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.logo-ball {
+  font-size: 1rem;
+  color: var(--type-color);
+  transition: color 0.4s;
+}
+
+.logo-text {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-sub);
+}
+
+.counter {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-sub);
+  letter-spacing: 0.08em;
+}
+
+/* ---- メイン ---- */
+.main {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 860px;
+  padding: 24px 16px 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+/* ---- カード ---- */
+.card {
+  width: 100%;
+  background: rgba(14, 18, 32, 0.75);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  backdrop-filter: blur(20px);
+  box-shadow: 0 0 0 1px rgba(108,143,255,0.06), 0 24px 60px rgba(0,0,0,0.5);
+  min-height: 340px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  transition: border-color 0.4s;
+}
+
+/* ---- ローディング ---- */
+.loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  color: var(--text-sub);
+  font-size: 0.9rem;
+}
+
+.spinner {
+  width: 36px;
+  height: 36px;
+  border: 3px solid var(--border);
+  border-top-color: var(--type-color);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ---- ポケモンレイアウト ---- */
+.pokemon {
+  width: 100%;
+  display: flex;
+  gap: 0;
+  animation: fadeIn 0.4s ease;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* 左カラム */
+.poke-left {
+  flex: 0 0 280px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 32px 24px 28px;
+  border-right: 1px solid var(--border);
+  gap: 16px;
+}
+
+.poke-img-wrap {
+  width: 180px;
+  height: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0 8px 24px rgba(0,0,0,0.4));
+}
+
+.poke-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 0.3s ease;
+}
+.poke-img:hover { transform: scale(1.06); }
+
+/* タイプバッジ */
+.types {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.type-badge {
+  padding: 4px 14px;
+  border-radius: 30px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+}
+
+/* メタ情報 */
+.meta-row {
+  display: flex;
+  gap: 12px;
+}
+
+.meta-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.meta-label {
+  font-size: 0.65rem;
+  color: var(--text-sub);
+  letter-spacing: 0.06em;
+}
+
+.meta-val {
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+/* 右カラム */
+.poke-right {
+  flex: 1;
+  padding: 32px 28px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.poke-id {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--type-color);
+  letter-spacing: 0.1em;
+  transition: color 0.4s;
+}
+
+.poke-name {
+  font-size: 2.2rem;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  text-transform: capitalize;
+}
+
+.section-title {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-sub);
+  margin-bottom: 8px;
+}
+
+/* 特性 */
+.abilities {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.ability-badge {
+  padding: 4px 12px;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.07);
+  border: 1px solid var(--border);
+  font-size: 0.78rem;
+  font-weight: 500;
+  text-transform: capitalize;
+}
+.ability-badge.hidden {
+  border-style: dashed;
+  color: var(--text-sub);
+}
+
+/* ステータス */
+.stats {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.stat-row {
+  display: grid;
+  grid-template-columns: 90px 40px 1fr;
+  align-items: center;
+  gap: 10px;
+}
+
+.stat-name {
+  font-size: 0.72rem;
+  color: var(--text-sub);
+  text-transform: capitalize;
+  white-space: nowrap;
+}
+
+.stat-val {
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-align: right;
+}
+
+.stat-bar-bg {
+  height: 6px;
+  background: rgba(255,255,255,0.08);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.stat-bar {
+  height: 100%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--type-color), rgba(167,139,250,0.8));
+  transition: width 0.6s cubic-bezier(0.34,1.1,0.64,1), background 0.4s;
+  width: 0;
+}
+
+/* ---- ボタン ---- */
+.btn-row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.btn {
+  border: none;
+  border-radius: 14px;
+  cursor: pointer;
+  font-family: inherit;
+  font-weight: 700;
+  transition: transform 0.15s, opacity 0.15s, box-shadow 0.2s;
+  color: #fff;
+}
+.btn:hover { opacity: 0.88; transform: translateY(-2px); }
+.btn:active { transform: scale(0.96); }
+
+.btn-random {
+  padding: 14px 32px;
+  font-size: 1rem;
+  background: linear-gradient(135deg, var(--type-color), #a78bfa);
+  box-shadow: 0 6px 20px rgba(108,143,255,0.35);
+  letter-spacing: 0.04em;
+  transition: background 0.4s, transform 0.15s, opacity 0.15s, box-shadow 0.2s;
+}
+
+.btn-icon { display: inline-block; }
+
+.btn-prev, .btn-next {
+  padding: 14px 20px;
+  font-size: 1rem;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid var(--border);
+}
+
+/* ---- タイプカラーマップ ---- */
+/* (JavaScriptで動的に適用) */
+
+/* ---- レスポンシブ ---- */
+@media (max-width: 620px) {
+  .pokemon { flex-direction: column; }
+  .poke-left { border-right: none; border-bottom: 1px solid var(--border); flex: none; }
+  .poke-img-wrap { width: 140px; height: 140px; }
+  .poke-name { font-size: 1.8rem; }
+  .stat-row { grid-template-columns: 80px 36px 1fr; }
+}
